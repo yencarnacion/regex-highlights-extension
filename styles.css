@@ -1,0 +1,46 @@
+.fd0189-dollar-mark {
+  --fd0189-bg: rgba(255, 204, 51, 0.9);
+  --fd0189-border: #ffb000;
+  --fd0189-text: #111827;
+  --fd0189-shadow: rgba(255, 176, 0, 0.34);
+  --fd0189-chip-bg: #111827;
+  --fd0189-chip-text: #ffcc33;
+  --fd0189-radius: 5px;
+  --fd0189-font-weight: 900;
+
+  position: relative;
+  display: inline-block;
+  margin: 0 0.04em;
+  padding: 0.03em 0.22em 0.05em;
+  border: 1px solid var(--fd0189-border);
+  border-radius: var(--fd0189-radius);
+  background:
+    linear-gradient(90deg, var(--fd0189-border) 0 3px, transparent 3px),
+    var(--fd0189-bg);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 0 3px rgba(17, 24, 39, 0.32),
+    0 0 14px var(--fd0189-shadow);
+  color: var(--fd0189-text);
+  font-weight: var(--fd0189-font-weight);
+  letter-spacing: 0;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.fd0189-dollar-mark.fd0189-has-badge::after {
+  content: attr(data-match-badge);
+  display: inline-grid;
+  min-width: 1.2em;
+  height: 1.2em;
+  margin-left: 0.26em;
+  padding: 0 0.24em;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--fd0189-chip-bg);
+  color: var(--fd0189-chip-text);
+  font-size: 0.68em;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: 0.08em;
+}

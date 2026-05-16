@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regex Highlights Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Regex Highlights</h1>
+        <p>Highlight text on every page using a saved regular expression and style.</p>
+      </header>
+
+      <form id="settings-form">
+        <section>
+          <div class="section-heading">
+            <h2>Match</h2>
+            <label class="toggle">
+              <input id="enabled" type="checkbox">
+              <span>Enabled</span>
+            </label>
+          </div>
+
+          <label for="pattern">Regular expression</label>
+          <textarea id="pattern" rows="3" spellcheck="false"></textarea>
+          <p class="hint">Default: dollar amounts where the digit before the decimal is 0, 1, 8, or 9. The first capture group can be shown in an optional badge.</p>
+
+          <label for="flags">Flags</label>
+          <input id="flags" type="text" spellcheck="false" inputmode="latin" maxlength="6">
+          <p class="hint">Supported flags: g, i, m, s, u, v. Global matching is always enabled.</p>
+        </section>
+
+        <section>
+          <h2>Look</h2>
+          <div class="grid">
+            <label>
+              <span>Background</span>
+              <input id="backgroundColor" type="color">
+            </label>
+            <label>
+              <span>Border</span>
+              <input id="borderColor" type="color">
+            </label>
+            <label>
+              <span>Text</span>
+              <input id="textColor" type="color">
+            </label>
+            <label>
+              <span>Badge background</span>
+              <input id="badgeBackgroundColor" type="color">
+            </label>
+            <label>
+              <span>Badge text</span>
+              <input id="badgeTextColor" type="color">
+            </label>
+            <label>
+              <span>Font weight</span>
+              <select id="fontWeight">
+                <option value="500">Medium</option>
+                <option value="700">Bold</option>
+                <option value="900">Heavy</option>
+              </select>
+            </label>
+          </div>
+
+          <label for="backgroundOpacity">Background opacity</label>
+          <input id="backgroundOpacity" type="range" min="0" max="100">
+
+          <label for="borderRadius">Corner radius</label>
+          <input id="borderRadius" type="range" min="0" max="20">
+
+          <label for="shadowStrength">Glow strength</label>
+          <input id="shadowStrength" type="range" min="0" max="100">
+
+          <label class="toggle">
+            <input id="showBadge" type="checkbox">
+            <span>Show badge from first capture group</span>
+          </label>
+        </section>
+
+        <section>
+          <h2>Preview</h2>
+          <textarea id="previewText" rows="3" spellcheck="false">$10.25 $17.25 $18.25 $1,209.25</textarea>
+          <div id="preview" class="preview" aria-live="polite"></div>
+        </section>
+
+        <footer>
+          <button type="submit">Save</button>
+          <button id="reset" type="button" class="secondary">Reset</button>
+          <span id="status" role="status"></span>
+        </footer>
+      </form>
+    </main>
+
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
